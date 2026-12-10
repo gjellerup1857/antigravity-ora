@@ -1,0 +1,43 @@
+{
+  "name": "antigravity-ora",
+  "version": "0.1.0",
+  "description": "Token-efficient coding intelligence & stateless Thin Conductor DAG autopilot plugin for Antigravity: dual code/feature graph k-hop slicing, CaptureOnce secret-redacting output firewall, bilingual BM25 trace search, evidence-gated DAG orchestration, and interactive MCP App control panel.",
+  "type": "module",
+  "author": "gjellerup1857",
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "mcp-apps",
+    "code-graph",
+    "dag",
+    "autopilot",
+    "bm25",
+    "token-efficiency",
+    "ai-agent"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gjellerup1857/antigravity-ora.git"
+  },
+  "homepage": "https://github.com/gjellerup1857/antigravity-ora#readme",
+  "bugs": {
+    "url": "https://github.com/gjellerup1857/antigravity-ora/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "test": "node --test tests/core.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

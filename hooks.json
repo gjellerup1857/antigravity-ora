@@ -1,0 +1,30 @@
+{
+  "ora-lifecycle": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/session-boot.mjs",
+        "timeout": 4
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/track-workspace.mjs",
+        "timeout": 3
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command|execute|invoke_subagent|define_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/hook-capture.mjs",
+            "timeout": 4
+          }
+        ]
+      }
+    ]
+  }
+}

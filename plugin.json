@@ -1,0 +1,12 @@
+{
+  "name": "ora",
+  "displayName": "Ora",
+  "version": "0.1.0",
+  "description": "Token-efficient coding intelligence for Antigravity: k-hop code & feature decision graph slicing, CaptureOnce output compression with secret redaction, bilingual BM25 trace search, stateless Thin Conductor DAG autopilot, and interactive Ora control panel.",
+  "suggestedPrompts": [
+    "Sync Ora code graph for this workspace and report any stale feature anchors",
+    "Query Ora k-hop context and active invariants before modifying a target symbol",
+    "Run tests via Ora CaptureOnce and search prior subagent error traces",
+    "Open the Ora control panel to inspect DAG autopilot status, dual graphs, and recent traces"
+  ]
+}
