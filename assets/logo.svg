@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="ora-bg" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="52%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="ora-core" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#172038"/>
+    </linearGradient>
+    <linearGradient id="ora-ring" x1="34" y1="34" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="ora-branch-top" x1="58" y1="64" x2="84" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="ora-branch-bot" x1="58" y1="64" x2="84" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Aurora Frame (matches Antigravity plugin family 10% safe margin) -->
+  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#ora-bg)"/>
+  <!-- High-Contrast Inner Core -->
+  <rect x="21" y="21" width="86" height="86" rx="19" fill="url(#ora-core)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <!-- Ora "O" Halo Ring -->
+  <circle cx="64" cy="64" r="26" stroke="url(#ora-ring)" stroke-width="7.5"/>
+  <!-- DAG Directed Flow Inside the Ring -->
+  <path d="M38 64 H60" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M60 64 C68 64, 71 46, 82 46" stroke="url(#ora-branch-top)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M60 64 C68 64, 71 82, 82 82" stroke="url(#ora-branch-bot)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Graph / Autopilot Nodes with crisp cutout rings -->
+  <circle cx="38" cy="64" r="7.5" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+  <circle cx="60" cy="64" r="5.5" fill="#ffffff" stroke="#0b1120" stroke-width="2.5"/>
+  <circle cx="82" cy="46" r="7.5" fill="#34d399" stroke="#0b1120" stroke-width="3"/>
+  <circle cx="82" cy="82" r="7.5" fill="#fbbf24" stroke="#0b1120" stroke-width="3"/>
+</svg>

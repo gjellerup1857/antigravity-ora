@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Ora Logo" width="96" height="96" />
+</p>
+
 # Ora (`antigravity-ora`)
 
 **專為 Google Antigravity 打造的高精度低 Token 工程智慧與無狀態 Autopilot 外掛**
@@ -250,7 +254,8 @@ npm test
 
 ```text
 Ora/
-├── plugin.json               # Antigravity 外掛清單與建議提示詞
+├── plugin.json               # Antigravity 外掛清單、Logo 與建議提示詞
+├── assets/                   # 外掛專屬向量圖示（logo.svg / icon.svg）
 ├── mcp_config.json           # MCP Server 啟動設定
 ├── hooks.json                # SessionStart / PreInvocation / PostToolUse Hook 註冊
 ├── skills/ora/SKILL.md       # Thin Conductor Autopilot 工程工作流技能規範

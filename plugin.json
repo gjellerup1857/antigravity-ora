@@ -1,12 +1,29 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ora",
   "displayName": "Ora",
   "version": "0.1.0",
   "description": "Token-efficient coding intelligence for Antigravity: k-hop code & feature decision graph slicing, CaptureOnce output compression with secret redaction, bilingual BM25 trace search, stateless Thin Conductor DAG autopilot, and interactive Ora control panel.",
+  "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Sync Ora code graph for this workspace and report any stale feature anchors",
-    "Query Ora k-hop context and active invariants before modifying a target symbol",
-    "Run tests via Ora CaptureOnce and search prior subagent error traces",
-    "Open the Ora control panel to inspect DAG autopilot status, dual graphs, and recent traces"
+    "Open the Ora control panel to inspect DAG autopilot status, dual graphs, and recent traces",
+    "Sync Ora code graph for this workspace, check stale feature anchors, and query k-hop context",
+    "Run tests via Ora CaptureOnce, search prior error traces, or orchestrate a multi-step DAG"
+  ],
+  "author": {
+    "name": "gjellerup1857",
+    "url": "https://www.linkedin.com/in/gjellerup1857"
+  },
+  "homepage": "https://github.com/gjellerup1857/antigravity-ora",
+  "repository": "https://github.com/gjellerup1857/antigravity-ora",
+  "license": "Apache-2.0",
+  "keywords": [
+    "code-graph",
+    "dag",
+    "autopilot",
+    "bm25",
+    "mcp-app",
+    "token-efficiency",
+    "devtools"
   ]
 }
