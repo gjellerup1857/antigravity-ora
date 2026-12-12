@@ -5,20 +5,20 @@
 <h1 align="center">Ora (<code>antigravity-ora</code>)</h1>
 
 <p align="center">
-  <strong>High-Precision, Low-Token Engineering Intelligence &amp; Stateless Thin Conductor DAG Autopilot for Google Antigravity — slice exact <code>k-hop</code> code + feature invariants, firewall noisy test logs with 19-class secret redaction, share bilingual BM25 traces across subagents, and enforce hard evidence gates in one zero-dependency plugin.</strong>
+  <strong>High-Precision, Low-Token Engineering Intelligence &amp; Stateless Thin Conductor DAG Autopilot for Google Antigravity — slice exact <code>k-hop</code> code + feature invariants, firewall noisy test logs with 19-class secret redaction, share bilingual BM25 traces across subagents, and enforce hard evidence gates in one zero-native-dependency plugin.</strong>
 </p>
 
 <p align="center">
-  <em>專為 Google Antigravity 打造的高精度低 Token 工程智慧與無狀態 Autopilot 外掛：讓 AI 改碼前只讀精準上下游與架構不變量（~500 tokens），跑測試與建置不再把數千行雜訊灌爆視窗，並以可驗證的 DAG 硬閘門與 2 次連敗斷路器穩定推進多步驟開發。</em>
+  <em>Give AI agents only the exact callers, callees, and architectural invariants they need (~500 tokens per query), keep multi-thousand-line test and build logs out of the context window, and drive multi-step engineering workflows reliably with verifiable evidence gates and a 2-failure circuit breaker.</em>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v0.1.0-4f46e5?style=flat-square" alt="Version v0.1.0" />
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0_ESM-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 18 ESM" /></a>
   <img src="https://img.shields.io/badge/native_deps-zero-0284c7?style=flat-square" alt="Zero Native Dependencies" />
-  <a href="#10-個-mcp-工具與控制面板資源一覽"><img src="https://img.shields.io/badge/MCP_Tools-10-6366f1?style=flat-square" alt="10 MCP Tools" /></a>
-  <a href="#3-支-0-token-生命週期-hooks"><img src="https://img.shields.io/badge/Hooks-3_(0--Token)-10b981?style=flat-square" alt="3 0-Token Hooks" /></a>
-  <a href="#開發建置與測試"><img src="https://img.shields.io/badge/tests-30%2F30_passing-16a34a?style=flat-square" alt="30/30 Tests Passing" /></a>
+  <a href="#10-mcp-tools-and-control-panel-resource"><img src="https://img.shields.io/badge/MCP_Tools-10-6366f1?style=flat-square" alt="10 MCP Tools" /></a>
+  <a href="#3-zero-token-lifecycle-hooks"><img src="https://img.shields.io/badge/Hooks-3_(0--Token)-10b981?style=flat-square" alt="3 0-Token Hooks" /></a>
+  <a href="#development-build-and-testing"><img src="https://img.shields.io/badge/tests-30%2F30_passing-16a34a?style=flat-square" alt="30/30 Tests Passing" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-f59e0b?style=flat-square" alt="Apache-2.0 License" /></a>
 </p>
 
@@ -30,7 +30,7 @@
 
 ## Before vs. After Ora
 
-長對話與多子代理開發最常卡在三個瓶頸：**無節制讀檔撐爆 Context Window**、**終端機雜訊與重複除錯白燒 Token**，以及 **多步任務中偷懶跳過驗證或陷入連敗死循環**。Ora 以純 Node.js ESM（零 C++ 原生編譯）在四個維度徹底翻轉開發效率：
+Long-running agent sessions and multi-subagent workflows typically stall on three bottlenecks: **unbounded file reads that exhaust the context window**, **noisy terminal logs and repeated debugging that burn tokens**, and **multi-step tasks where agents skip verification or loop indefinitely on failures**. Built in pure Node.js ESM with zero C++ native compilation, Ora solves all three across five core workflows:
 
 | Workflow | Before (Unassisted Agent Sessions) | After (With Ora) |
 | :--- | :--- | :--- |
@@ -53,49 +53,49 @@
 
 ---
 
-## Visual Showcase — 互動式控制面板實機截圖
+## Visual Showcase — Interactive Control Panel
 
-Ora 內建基於官方 `@modelcontextprotocol/ext-apps` 協議打造的 **Ora Control Panel**（`open_ora_panel`），全介面採純 DOM API 建構（零 `innerHTML`、零外部字型或 CDN），內嵌純 DOM 向量 SVG 標誌，單檔僅 **320.6 KB**：
+Ora ships with an interactive **Ora Control Panel** (`open_ora_panel`) built on the official `@modelcontextprotocol/ext-apps` protocol. The entire UI is constructed with pure DOM APIs (zero `innerHTML`, zero external fonts or CDNs) with an inline pure-DOM SVG logo, bundled into a single **320.6 KB** self-contained HTML artifact:
 
-### 1. DAG Autopilot 看板（`tab: "dag"`）
-以拓撲分層與貝茲連線呈現所有任務節點狀態（`done` / `ready` / `blocked` / `pending`），即時追蹤驗證完成率、累計節省 Token 與最近事蹟（`Recent Facts`）。當節點觸發 **2 次連敗斷路器** 時，可直接在受阻卡片內輸入 **Human Hint** 一鍵解鎖重啟推進。
+### 1. DAG Autopilot Board (`tab: "dag"`)
+Displays every task node across topological layers with curved Bezier dependency edges (`done` / `ready` / `blocked` / `pending`), live completion progress, cumulative saved tokens, and `Recent Facts`. When a node trips the **2-failure circuit breaker**, you can submit a **Human Hint** directly inside the blocked card to unblock and resume execution.
 
-![Ora Control Panel — DAG Autopilot 看板](docs/screenshots/panel-dag.png)
+![Ora Control Panel — DAG Autopilot Board](docs/screenshots/panel-dag.png)
 
-### 2. 雙圖譜檢視器與過期錨點告警（`tab: "graph"`）
-即時掌握 Code Graph 檔案／節點／邊規模與新鮮度，一鍵觸發增量重同步；輸入任意符號或檔案即可展開 `1-hop` / `2-hop` 上下游呼叫鏈（`Callers` / `Callees`），同步列出綁定的架構不變量（`Bound Invariants`）、已否決方案（`Rejected Alternatives`）與醒目的**過期錨點告警（`Stale Anchors`）**。
+### 2. Dual-Graph Inspector & Stale Anchor Alerts (`tab: "graph"`)
+Monitors Code Graph file/node/edge counts and freshness with one-click incremental resync. Query any symbol or file to expand its `1-hop` / `2-hop` call chain (`Callers` / `Callees`), inspect bound architectural `invariants` and `rejected_alternatives`, and catch highlighted **Stale Anchors** after refactors or file deletions.
 
-![Ora Control Panel — 雙圖譜檢視器](docs/screenshots/panel-graph.png)
+![Ora Control Panel — Dual-Graph Inspector](docs/screenshots/panel-graph.png)
 
-### 3. CaptureOnce 防火牆與雙語 BM25 Trace 檢視器（`tab: "traces"`）
-支援中英雙語與程式碼識別字 BM25 搜尋及「僅錯誤」篩選；點選任一 Trace 即可依行號區間（`start_line` / `end_line`）或 `grep` 關鍵字按需載入原始日誌切片，並直觀確認 19 類機密（如 `[REDACTED:GITHUB_TOKEN]`、`[REDACTED:DB_CRED]`、`[REDACTED:OPENAI_KEY]`）皆已在落盤前完成串流脫敏。
+### 3. CaptureOnce Firewall & Bilingual BM25 Trace Viewer (`tab: "traces"`)
+Supports bilingual (CJK + English) and code-identifier BM25 search with error-only filtering. Click any trace to inspect archived logs on demand by line range (`start_line` / `end_line`) or `grep` filter, and verify that 19 credential classes (such as `[REDACTED:GITHUB_TOKEN]`, `[REDACTED:DB_CRED]`, and `[REDACTED:OPENAI_KEY]`) are stream-redacted before touching disk.
 
-![Ora Control Panel — CaptureOnce 與 Trace 檢視器](docs/screenshots/panel-traces.png)
+![Ora Control Panel — CaptureOnce & Trace Viewer](docs/screenshots/panel-traces.png)
 
 ---
 
-## 系統架構與設計理念
+## System Architecture & Design Principles
 
 ```mermaid
 flowchart TB
     subgraph IDE["Antigravity Desktop / IDE / CLI Runtime"]
-        Conductor["Thin Conductor (主對話調度器)"]
-        Workers["Short-Lived Workers (最小上下文子代理)"]
+        Conductor["Thin Conductor (Main Orchestrator)"]
+        Workers["Short-Lived Workers (Minimal-Context Subagents)"]
         PanelUI["Ora Control Panel (ui://ora/panel.html · 320.6 KB)"]
     end
 
-    subgraph Hooks["3 支 0-Token 生命週期 Hooks (零第三方依賴)"]
+    subgraph Hooks["3 Zero-Token Lifecycle Hooks (Zero Third-Party Deps)"]
         H1["SessionStart — session-boot.mjs (4s)"]
         H2["PreInvocation — track-workspace.mjs (3s)"]
         H3["PostToolUse — hook-capture.mjs (4s)"]
     end
 
     subgraph MCP["Ora MCP Server (dist/server.mjs — 10 Tools)"]
-        T1["雙圖譜引擎 (graph-loader + feature-store)"]
-        T2["CaptureOnce 防火牆 (capture-once + redact)"]
-        T3["Trace 匯流排 (bm25 + trace-bus)"]
-        T4["DAG Autopilot 引擎 (dag-store + Evidence Gate)"]
-        T5["Panel 聚合層 (panel-data + ext-apps)"]
+        T1["Dual-Graph Engine (graph-loader + feature-store)"]
+        T2["CaptureOnce Firewall (capture-once + redact)"]
+        T3["Trace Bus (bm25 + trace-bus)"]
+        T4["DAG Autopilot Engine (dag-store + Evidence Gate)"]
+        T5["Panel Aggregator (panel-data + ext-apps)"]
     end
 
     subgraph Disk["Workspace Local State (.agents/)"]
@@ -108,214 +108,214 @@ flowchart TB
     Conductor --> MCP
     Workers --> MCP
     PanelUI <-->|"MCP App Bridge (JSON-RPC 2026-01-26)"| T5
-    IDE -.->|"0-Token 背景觸發"| Hooks
+    IDE -.->|"0-Token Background Trigger"| Hooks
 
-    H1 -.->|"陳舊檢查與背景增量同步"| D1
-    H2 -.->|"自動追蹤活躍工作區"| Disk
-    H3 -.->|"脫敏側錄失敗與子代理完工"| D3
+    H1 -.->|"Staleness Check & Background Incremental Sync"| D1
+    H2 -.->|"Auto-Track Active Workspace"| Disk
+    H3 -.->|"Redacted Capture of Failures & Subagent Completions"| D3
 
     T1 <-->|"withFileLockAsync"| D1
     T1 <-->|"withFileLock"| D2
-    T2 -->|"串流脫敏 + 10 MiB 背壓"| D3
+    T2 -->|"Stream Redaction + 10 MiB Backpressure"| D3
     T3 <--> D3
-    T4 <-->|"withDagLock + 查驗 traces.jsonl"| D4
-    T4 -.->|"強制驗證 exit_code === 0"| D3
-    T5 -.->|"唯讀去敏快照"| Disk
+    T4 <-->|"withDagLock + Verify traces.jsonl"| D4
+    T4 -.->|"Enforce exit_code === 0"| D3
+    T5 -.->|"Read-Only Redacted Snapshot"| Disk
 ```
 
-### 核心設計原則
-- **純 Node.js ≥ 18 ESM、零 C++ 原生依賴**：不需 `node-gyp` 與本機編譯鏈，跨 macOS / Linux / Windows 一致運行；3 支生命週期 Hook 更維持 **0 第三方套件依賴**，背景冷啟動僅毫秒級。
-- **零汙染與冷啟動安全**：面板唯讀快照絕不在尚未啟用 Ora 的工作區私建 `.agents/` 目錄；對意外損壞的 JSON/JSONL 具備單行跳過與降級容錯能力。
-- **極致 Schema 精簡**：全部 10 個 MCP 工具的 `tools/list` 定義總長度受自動化測試守衛壓在 **`< 8,600` 字元**（實測 ~7,977 字元），不讓工具宣告本身浪費系統提示詞額度。
+### Core Engineering Principles
+- **Pure Node.js ≥ 18 ESM, Zero Native Dependencies**: No `node-gyp` or local compiler toolchain required; runs identically on macOS, Linux, and Windows. All 3 lifecycle hooks carry **zero third-party runtime dependencies** for millisecond cold starts.
+- **Zero Pollution & Cold-Start Safety**: Read-only panel snapshots never create `.agents/` directories in workspaces that have not opted into Ora, and malformed JSON/JSONL records degrade gracefully with per-line fault tolerance.
+- **Ultra-Lean Tool Schemas**: Combined `tools/list` schema size across all 10 MCP tools is enforced by automated tests to stay strictly **`< 8,600` characters** (~7,977 chars actual) so tool definitions themselves never bloat your system prompt.
 
 ---
 
-## 10 個 MCP 工具與控制面板資源一覽
+## 10 MCP Tools and Control Panel Resource
 
-### Phase 1：雙圖譜上下文切片 ＋ CaptureOnce 防火牆 ＋ 雙語 BM25
+### Phase 1: Dual-Graph Context Slicing + CaptureOnce Firewall + Bilingual BM25
 
-| 工具名稱 | 屬性 | 核心用途 |
+| Tool | Mode | Purpose |
 | :--- | :---: | :--- |
-| `ora_sync_code_graph` | 寫入 | 掃描工作區原始碼（內建支援 TypeScript / JavaScript / Go / Python，並相容既有 `code-graph-nexus` 格式），支援 `incremental` 增量同步與反向入邊補連，並回報過期 Feature 錨點 |
-| `ora_query_context` | 唯讀 | 以符號或檔案為起點執行 `k-hop` 拓撲切片，同步回傳精準行號、上下游呼叫關係（`callers` / `callees`），以及所有綁定的 `invariants` 與 `rejected_alternatives` |
-| `ora_upsert_feature` | 寫入 | 將關鍵業務規則、架構不變量與已否決方案持久化至 `.agents/feature_graph.json`，錨定至真實 `code_graph_anchors`（預設 `merge` 累加，支援 `replace` 覆寫） |
-| `ora_run_captured` | 執行 | 透過 CaptureOnce 防火牆執行測試／建置／Linter 指令：複合指令（`&&` / `;` / `\|\|` / `\|`）末端精準判定解析器、4,000 行 Head+Tail 雙端掃描、19 類串流脫敏與 10 MiB 背壓保護，落盤完整日誌並僅回傳精煉摘要與 `trace_id` |
-| `ora_search_traces` | 唯讀 | 以中英雙語（CJK 雙字元 + 英文 `camelCase` / `snake_case` 拆分）BM25 演算法檢索跨子代理歷史 Trace，支援排除指定 `intent_id` 與 `only_errors` 篩選 |
-| `ora_read_trace_slice` | 唯讀 | 按行號區間（`start_line` / `end_line`）或 `grep` 關鍵字按需精準讀取歸檔的脫敏日誌切片，徹底告別整份 log 洗版 |
+| `ora_sync_code_graph` | Write | Scans workspace source files (built-in TypeScript / JavaScript / Go / Python parsers, backward-compatible with `code-graph-nexus`), supports `incremental` sync with incoming-edge relinking, and reports stale feature anchors |
+| `ora_query_context` | Read-Only | Performs `k-hop` topological slicing around a target symbol or file, returning exact line ranges, upstream `callers` / downstream `callees`, and all bound `invariants` and `rejected_alternatives` |
+| `ora_upsert_feature` | Write | Persists key business rules, architectural invariants, and rejected alternatives into `.agents/feature_graph.json`, anchored to real `code_graph_anchors` (default `merge` mode preserves existing rules; optional `replace` mode prunes stale entries) |
+| `ora_run_captured` | Exec | Runs tests, builds, or linters behind the CaptureOnce firewall: chained-command (`&&` / `;` / `\|\|` / `\|`) tail parser detection, 4,000-line Head+Tail dual-end scanning, 19-class streaming secret redaction, and 10 MiB backpressure cap — archiving full logs while returning only a concise summary and `trace_id` |
+| `ora_search_traces` | Read-Only | Searches cross-subagent execution history using bilingual (CJK bigrams + English `camelCase` / `snake_case` identifier tokenization) BM25 ranking with `exclude_intent_id` and `only_errors` filters |
+| `ora_read_trace_slice` | Read-Only | Fetches archived redacted log slices on demand by line range (`start_line` / `end_line`) or `grep` pattern without flooding the context window |
 
-### Phase 2：無狀態 Thin Conductor DAG Autopilot ＋ 雙重硬閘門
+### Phase 2: Stateless Thin Conductor DAG Autopilot + Dual Hard Gates
 
-| 工具名稱 | 屬性 | 核心用途 |
+| Tool | Mode | Purpose |
 | :--- | :---: | :--- |
-| `ora_plan_dag` | 寫入 | 規劃多步驟無環任務圖（內建拓撲循環相依攔截 `detectCycles`），明確定義 `prereqs`、`anchors`、`scope_files` 與 `acceptance`，並自動更新 `handoff-snapshot.md` |
-| `ora_get_frontier` | 唯讀 | 計算前置 `prereqs` 全數通過驗收的可派發任務清單（`ready_intents`），自動整合雙圖譜打包每個子任務所需的最小 `context_slice` 與 `prereq_facts` |
-| `ora_record_fact` | 寫入 | 紀錄任務推進結果（`done` / `failed` / `blocked` / `skipped` / `hint`），強制執行 **Evidence 驗收閘門** 與 **2 次連敗斷路器**，並於單一原子鎖內同步刷新狀態鏡像與 `handoff-snapshot.md` |
+| `ora_plan_dag` | Write | Plans an acyclic multi-step execution DAG (with built-in topological cycle detection `detectCycles`), explicit `prereqs`, `anchors`, `scope_files`, and `acceptance` criteria, refreshing `handoff-snapshot.md` automatically |
+| `ora_get_frontier` | Read-Only | Computes dispatchable `ready_intents` whose `prereqs` are all verified facts, automatically bundling each task's minimal dual-graph `context_slice` and `prereq_facts` |
+| `ora_record_fact` | Write | Records task outcomes (`done` / `failed` / `blocked` / `skipped` / `hint`), enforces the **Evidence Gate** and **2-Failure Circuit Breaker**, and refreshes the DAG state mirror and `handoff-snapshot.md` inside a single atomic lock |
 
-### Phase 3：互動式控制面板（MCP App）
+### Phase 3: Interactive Control Panel (MCP App)
 
-| 工具 / 資源 | 屬性 | 核心用途 |
+| Tool / Resource | Mode | Purpose |
 | :--- | :---: | :--- |
-| `open_ora_panel` | 唯讀 | 開啟互動式 **Ora Control Panel**（可指定初始頁籤 `dag` / `graph` / `traces`），傳送即時去敏快照至 UI，並僅回傳 **`< 150 tokens`** 精簡摘要給模型 |
-| `ui://ora/panel.html` | Resource | **320.6 KB** 單檔自包含控制面板前端（`dist/panel.html`），內嵌純 DOM 向量 Logo，帶 `(path, mtimeMs, size)` 記憶體快取、零外部網路請求 |
+| `open_ora_panel` | Read-Only | Launches the interactive **Ora Control Panel** (optional initial `tab`: `dag` / `graph` / `traces`), delivers a live redacted snapshot to the UI, and returns a **`< 150 tokens`** status summary to the model |
+| `ui://ora/panel.html` | Resource | **320.6 KB** single-file self-contained control panel frontend (`dist/panel.html`) with inline pure-DOM SVG logo, `(path, mtimeMs, size)` memory caching, and zero external network requests |
 
 ---
 
-## Thin Conductor Autopilot 與雙重硬閘門
+## Thin Conductor Autopilot & Dual Hard Gates
 
-搭配隨附技能 [`skills/ora/SKILL.md`](./skills/ora/SKILL.md)，Ora 落實**瘦調度器（Thin Conductor）**多代理協作模式：
+Paired with [`skills/ora/SKILL.md`](./skills/ora/SKILL.md), Ora enforces a disciplined **Thin Conductor** multi-agent workflow:
 
-1. **主對話只調度、不堆疊長上下文**：主代理僅負責 `ora_plan_dag` → `ora_get_frontier` → 平行派發短命子代理（`invoke_subagent`）→ 驗收後 `ora_record_fact`，維持主對話乾淨俐落。
-2. **短命 Worker 最小上下文切片**：每位子代理只拿到單一 Intent 目標、`scope_files` 邊界與 `ora_get_frontier` 自動產出的雙圖譜 `context_slice`。
-3. **硬性 Evidence 驗收閘門（防跳過驗證與偽造完成）**：
-   - 呼叫 `ora_record_fact({ status: "done" })` 且未聲明 `skip_evidence_reason`（僅限純文件／靜態稽核）時，必須附上 `evidence_trace_id`。
-   - Ora 直接查驗磁碟 `.agents/runtime/traces.jsonl`，嚴格校驗四項條件：
-     1. 該 `trace_id` 確實存在於歸檔紀錄中；
-     2. `source === "capture_once"`（防堵以 `PostToolUse` 的 `invoke_subagent` 結束紀錄魚目混珠）；
-     3. `exit_code === 0`；
-     4. 若紀錄綁定 `intent_id` 須與當前任務相符，且禁止重複挪用其他任務已消耗之證據（`ERR_EVIDENCE_TRACE_REUSED` / `ERR_EVIDENCE_TRACE_INTENT_MISMATCH`）。
-   - 任一條件不符立即拒絕標記完成（`gate_rejected: true`）且**絕不解鎖下游任務**。
-4. **2 次連敗停損斷路器（防死循環空燒額度）**：
-   - 從 `exploration.jsonl` 即時統計同一 `intent_id` 連續 `failed` 次數。
-   - 一旦連敗達 **2 次**，自動將該節點鎖定為 `blocked` 並回傳 `require_human_hint: true`，立即停手請示人類；開發者可於對話或 **Ora Control Panel** 送出 `status: "hint"` 一鍵解鎖重啟。
-5. **無縫交接快照**：每次 DAG 異動自動覆寫精簡版 `.agents/runtime/handoff-snapshot.md`（收錄 `Goal`、`Verified Facts`、`Open Intents`、`Anchored Files`），跨對話或壓縮後亦能零痛點續跑。
-
----
-
-## 3 支 0-Token 生命週期 Hooks
-
-宣告於 [`hooks.json`](./hooks.json)，全部預打包為獨立零依賴 ESM 腳本（`scripts/*.mjs`），完全在背景執行且不花費任何模型 Token：
-
-- **`SessionStart` → `scripts/session-boot.mjs`**（14.1 KB · 超時 4s）：啟動時以 512 KiB 快速門檻與原子鎖（`fs.openSync(..., "wx")`）防抖，偵測到 Code Graph 陳舊即於背景靜默執行增量更新。
-- **`PreInvocation` → `scripts/track-workspace.mjs`**（5.9 KB · 超時 3s）：自動追蹤目前活躍工作區路徑，呼叫 `ora_*` 時即便省略 `workspace` 參數亦能精準鎖定專案。
-- **`PostToolUse` → `scripts/hook-capture.mjs`**（30.7 KB · 超時 4s，matcher: `run_command|execute|invoke_subagent|define_subagent`）：僅於指令失敗或子代理完成時，先經內嵌機密脫敏引擎過濾，再以 `fs.appendFileSync` 安全追加至 `.agents/runtime/traces.jsonl`，永遠回傳 `{}` 絕不干擾權限決策。
+1. **Main Thread Orchestrates, Never Bloats**: The main conversation only runs `ora_plan_dag` → `ora_get_frontier` → parallel short-lived workers (`invoke_subagent`) → verification → `ora_record_fact`, keeping the coordinator context sharp.
+2. **Minimal-Context Short-Lived Workers**: Each worker receives only a single Intent objective, its `scope_files` boundary, and the dual-graph `context_slice` packed by `ora_get_frontier`.
+3. **Hard Evidence Gate (Prevents Skipped Tests & Fake Completions)**:
+   - Calling `ora_record_fact({ status: "done" })` without an explicit `skip_evidence_reason` (reserved for non-executable docs/audit tasks) requires an `evidence_trace_id`.
+   - Ora reads `.agents/runtime/traces.jsonl` on disk and enforces four checks:
+     1. The `trace_id` exists in the archived trace log;
+     2. `source === "capture_once"` (blocks using `PostToolUse` subagent hook records to bypass verification);
+     3. `exit_code === 0`;
+     4. If bound to an `intent_id`, it must match the target intent and cannot be reused from another completed intent (`ERR_EVIDENCE_TRACE_REUSED` / `ERR_EVIDENCE_TRACE_INTENT_MISMATCH`).
+   - Any failure immediately rejects completion (`gate_rejected: true`) and **never unlocks downstream intents**.
+4. **2-Failure Circuit Breaker (Stops Runaway Retry Loops)**:
+   - Computes consecutive `failed` outcomes for each `intent_id` directly from `exploration.jsonl`.
+   - Upon reaching **2 consecutive failures**, Ora automatically transitions the intent to `blocked` and returns `require_human_hint: true`, halting blind retries until the developer supplies a `status: "hint"` in chat or via the **Ora Control Panel**.
+5. **Seamless Handoff Snapshots**: Every DAG transition rewrites a concise `.agents/runtime/handoff-snapshot.md` (`Goal`, `Verified Facts`, `Open Intents`, `Anchored Files`), enabling zero-friction continuation across fresh sessions or context compactions.
 
 ---
 
-## 安全、併發與效能防護
+## 3 Zero-Token Lifecycle Hooks
 
-- **19 類線性時間機密脫敏引擎（`server/redact.mjs`）**：零巢狀量詞防 ReDoS，支援跨 Chunk 串流脫敏與冪等重跑，完整涵蓋 `PRIVATE_KEY`（含多行與 JSON 轉義 PEM）、`DB_CRED`、`BEARER`、`BASIC_AUTH`、`COOKIE`、`JWT`、`OPENAI_KEY`、`ANTHROPIC_KEY`、`GOOGLE_KEY`、`AWS_KEY`、`GITHUB_TOKEN`、`GITLAB_TOKEN`、`SLACK_TOKEN`、`STRIPE_KEY`、`API_KEY`、`URL_SECRET`、`CLI_SECRET`、`ENV_SECRET` 與 `SENSITIVE_FIELD`，內建程式碼型別關鍵字與佔位符防誤殺白名單。
-- **複合指令偵測與 Head+Tail 雙端壓縮（`server/capture-once.mjs`）**：針對 `npx tsc --noEmit && npx vitest run`、`go vet ./... && go test -race ./...` 等鏈式命令，優先由末端核心測試段判定解析器（`vitest_jest` / `go_test` / `pytest` / `tsc` / `git`），並對超大輸出執行 **前 2,000 行 + 後 2,000 行雙端採樣**，同時鎖定開頭報錯與結尾總結不漏訊號。
-- **前端純 DOM 零 XSS 與極簡包體**：`ui/panel.mjs` 全面使用 `textContent` 與純 DOM / SVG DOM API，嚴禁任何 `innerHTML` 拼接；建置期透過 esbuild + 自訂 Zod 語系剪枝將 `dist/panel.html` 壓至 **320.6 KB**（零外部字型或 CDN），並以 `vm.Script` 與正則守衛自動驗證腳本語法與未轉義標籤防護。
-- **雙軌檔案鎖防止事件迴圈死鎖（`server/fs-utils.mjs`）**：
-  - 同步短交易（Feature / DAG 寫入）採用 `withFileLock`（並強制攔截誤傳 async 回呼拋出 `ERR_SYNC_LOCK_ASYNC_CALLBACK`，從根源杜絕 `Atomics.wait` 卡死事件迴圈）。
-  - 非同步磁碟掃描（Code Graph 同步）採用 `withFileLockAsync`（同行程 Promise 佇列 ＋ 非阻塞 `timers/promises` 重試 ＋ 陳舊鎖自動回收）。
-- **子行程與 I/O 安全**：阻擋 `cwd` symlink 逃逸、對寫入磁碟的 `blobStream` 強制實施 `pause()` / `drain` 背壓控制與 10 MiB 單次截斷上限，並於 MCP Server 關閉或收到 `SIGINT` / `SIGTERM` 時自動終止所有 `activeChildPids` 行程樹，杜絕孤兒背景測試行程。
+Registered in [`hooks.json`](./hooks.json) and pre-bundled as standalone, zero-dependency ESM scripts (`scripts/*.mjs`), all hooks execute in the background without spending model tokens:
+
+- **`SessionStart` → `scripts/session-boot.mjs`** (`14.1 KB` · 4s timeout): Uses a 512 KiB fast-path threshold and an atomic debounce lock (`fs.openSync(..., "wx")`) to silently trigger background incremental Code Graph refreshes when stale.
+- **`PreInvocation` → `scripts/track-workspace.mjs`** (`5.9 KB` · 3s timeout): Automatically tracks the active workspace path so `ora_*` calls resolve the right project even when `workspace` is omitted.
+- **`PostToolUse` → `scripts/hook-capture.mjs`** (`30.7 KB` · 4s timeout, matcher: `run_command|execute|invoke_subagent|define_subagent`): Captures only failed commands and completed subagent runs, redacts secrets inline before appending with `fs.appendFileSync` to `.agents/runtime/traces.jsonl`, and always emits `{}` so it never interferes with permission decisions.
 
 ---
 
-## 快速開始與安裝
+## Security, Concurrency & Performance Safeguards
 
-### 環境需求
-- **Node.js `>= 18.0.0`**（支援原生 ESM 與 `node:test`）
-- **Google Antigravity**（Desktop 2.0+ / IDE / CLI `agy`）
+- **19-Class Linear-Time Secret Redaction Engine (`server/redact.mjs`)**: Zero nested quantifiers (ReDoS-safe), cross-chunk streaming support, and strict idempotency across `PRIVATE_KEY` (multi-line & JSON-escaped PEM), `DB_CRED`, `BEARER`, `BASIC_AUTH`, `COOKIE`, `JWT`, `OPENAI_KEY`, `ANTHROPIC_KEY`, `GOOGLE_KEY`, `AWS_KEY`, `GITHUB_TOKEN`, `GITLAB_TOKEN`, `SLACK_TOKEN`, `STRIPE_KEY`, `API_KEY`, `URL_SECRET`, `CLI_SECRET`, `ENV_SECRET`, and `SENSITIVE_FIELD`, paired with an anti-false-positive allowlist for code type keywords and safe placeholders.
+- **Chained-Command Detection & Head+Tail Dual-End Scanning (`server/capture-once.mjs`)**: Inspects the tail segment of chained commands (`npx tsc --noEmit && npx vitest run`, `go vet ./... && go test -race ./...`) to select the primary test parser (`vitest_jest` / `go_test` / `pytest` / `tsc` / `git`), and scans the **first 2,000 + last 2,000 lines** of large outputs so both early failures and final summaries are preserved.
+- **Zero-XSS Pure-DOM UI & Compact Bundle**: `ui/panel.mjs` constructs all UI and SVG nodes via `textContent` and DOM APIs with zero `innerHTML` concatenation. `scripts/build.mjs` bundles with esbuild plus a custom Zod locale pruner to keep `dist/panel.html` at **320.6 KB** (zero external CDN), verified at build time via `vm.Script` syntax validation and unescaped-tag injection checks.
+- **Dual-Track File Locking (`server/fs-utils.mjs`)**:
+  - Synchronous short transactions (Feature / DAG writes) use `withFileLock` and throw `ERR_SYNC_LOCK_ASYNC_CALLBACK` if an async callback is passed, preventing `Atomics.wait` event-loop deadlocks by construction.
+  - Async disk scans (Code Graph sync) use `withFileLockAsync` with an in-process Promise queue, non-blocking `timers/promises` retries, and stale-lock reclamation.
+- **Subprocess & I/O Hygiene**: Blocks `cwd` symlink escapes, enforces `pause()` / `drain` write backpressure and a 10 MiB blob cap on `blobStream`, and terminates tracked `activeChildPids` on MCP server shutdown or `SIGINT` / `SIGTERM` to prevent orphan background processes.
 
-### 方式一：透過 Antigravity CLI 一鍵安裝（推薦）
+---
+
+## Quick Start & Installation
+
+### Prerequisites
+- **Node.js `>= 18.0.0`** (native ESM and `node:test`)
+- **Google Antigravity** (Desktop 2.0+ / IDE / CLI `agy`)
+
+### Option 1: One-Command Install via Antigravity CLI (Recommended)
 
 ```bash
 agy plugin install https://github.com/gjellerup1857/antigravity-ora
 ```
 
-### 方式二：手動克隆至全域外掛目錄
+### Option 2: Clone Directly into the Global Plugins Directory
 
 ```bash
 git clone https://github.com/gjellerup1857/antigravity-ora.git ~/.gemini/config/plugins/ora
 ```
 
-> **開箱即用**：倉庫已內附預先打包且通過自動化安全驗證的 `dist/server.mjs`、`dist/panel.html` 與 `scripts/*.mjs`；僅使用者可直接於 Antigravity Plugins Manager 啟用 **Ora**，無需執行 `npm install`。若要自行修改原始碼再建置，請執行 `npm install && npm run build && npm test`。
+> **Ready Out of the Box**: The repository ships with pre-built, build-verified `dist/server.mjs`, `dist/panel.html`, and `scripts/*.mjs` artifacts. End users can enable **Ora** immediately in Antigravity Plugins Manager without running `npm install`. If you modify source files locally, run `npm install && npm run build && npm test`.
 
-### 試試這些提示詞
+### Try These Prompts
 
-- `/ora 為這個專案同步 Code Graph 並檢查有無過期的 Feature 錨點`
+- `/ora Sync the Code Graph for this workspace and check for any stale feature anchors`
 - `Open the Ora control panel to inspect DAG autopilot status, dual graphs, and recent traces`
 - `Query Ora k-hop context and active invariants before modifying a target symbol`
 - `Run tests via Ora CaptureOnce and search prior subagent error traces`
 
 ---
 
-## 開發、建置與測試
+## Development, Build, and Testing
 
 ```bash
-# 安裝開發相依（esbuild、MCP SDK、ext-apps、zod）
+# Install dev & runtime dependencies (esbuild, MCP SDK, ext-apps, zod)
 npm install
 
-# 打包全部 5 支產物並自動執行語法、零依賴與安全守衛檢驗
+# Build all 5 artifacts with automated syntax, zero-dependency, and safety verification
 npm run build
 
-# 開發模式建置（保留 sourcemap / 未壓縮）
+# Development build (unminified / sourcemaps)
 npm run build:dev
 
-# 執行完整 30 項單元與 E2E 整合測試（G1–G10.3）
+# Run the complete 30-test unit & E2E integration suite (G1–G10.3)
 npm test
 ```
 
-### 建置產物一覽
+### Build Artifacts
 
-| 產物路徑 | 實測大小 | 用途與特性 |
+| Artifact | Size | Role & Guarantees |
 | :--- | :---: | :--- |
-| `dist/server.mjs` | ~935 KB | Ora MCP Server 單檔 ESM，內含 10 個工具與 MCP App Resource |
-| `dist/panel.html` | ~320.6 KB | 單檔自包含 Ora Control Panel（內嵌純 DOM JS/CSS/SVG、零外部 CDN） |
-| `scripts/session-boot.mjs` | ~14.1 KB | `SessionStart` Hook（0 第三方依賴、4s 超時內完成） |
-| `scripts/track-workspace.mjs` | ~5.9 KB | `PreInvocation` Hook（0 第三方依賴、3s 超時內完成） |
-| `scripts/hook-capture.mjs` | ~30.7 KB | `PostToolUse` Hook（0 第三方依賴、內嵌脫敏引擎、永不干擾權限決策） |
+| `dist/server.mjs` | ~935 KB | Single-file ESM Ora MCP Server (10 tools + MCP App resource) |
+| `dist/panel.html` | ~320.6 KB | Single-file self-contained Ora Control Panel (inline pure-DOM JS/CSS/SVG, zero CDN) |
+| `scripts/session-boot.mjs` | ~14.1 KB | `SessionStart` Hook (0 third-party deps, 4s timeout) |
+| `scripts/track-workspace.mjs` | ~5.9 KB | `PreInvocation` Hook (0 third-party deps, 3s timeout) |
+| `scripts/hook-capture.mjs` | ~30.7 KB | `PostToolUse` Hook (0 third-party deps, inline redactor, never blocks permissions) |
 
-### 測試覆蓋範圍（30/30 全綠）
+### Test Coverage (30/30 Passing)
 
-完整測試套件位於 [`tests/core.test.mjs`](./tests/core.test.mjs)，涵蓋 10 大測試群組：
-- **G1**：Code Graph 多語言掃描（TS/JS/Go/Python）、`k-hop` 上下游查詢與符號錨點解析
-- **G2**：Feature Decision Graph `merge`/`replace`、過期錨點偵測與跨行程檔案鎖
-- **G3**：19 類機密脫敏引擎（線性時間防 ReDoS、跨 Chunk 串流、冪等性與白名單防誤殺）
-- **G4（含 G4.7）**：CaptureOnce 壓縮防火牆、`cwd` symlink 逃逸阻擋、10 MiB 截斷背壓、複合指令（如 `tsc && vitest`）末端解析器判定與 4,000 行 Head/Tail 雙端掃描
-- **G5**：中英雙語與程式碼識別字 BM25 排序、Trace 行號／grep 切片與 `exclude_intent_id` 過濾
-- **G6**：MCP Server E2E（10 工具註冊確認、`tools/list` schema 大小守衛 `< 8,600` 字元、workspace 自動解析）
-- **G7（G7.1–G7.5）**：DAG 循環相依攔截、前置解鎖順序、`exploration.jsonl` 重播一致性、`handoff-snapshot.md` 同步、Evidence Gate 硬驗證與 2 次連敗斷路器
-- **G8**：`PostToolUse` Hook（`hook-capture.mjs`）自動側錄失敗與子代理完工、脫敏寫入與永遠回傳 `{}` 驗證
-- **G9**：高風險回歸防線（`FEATURE_ID_RE` 統一、DAG 全交易原子鎖、孤兒子行程清理、增量反向入邊補連、`withFileLockAsync` 同行程防死鎖與同步鎖 async 回呼拒絕）
-- **G10（G10.1–G10.3）**：`buildPanelSnapshot` 唯讀去敏與冷啟動安全、MCP E2E `open_ora_panel`（`< 150 tokens`）與 `ui://ora/panel.html` 讀取、`dist/panel.html` 零外部 CDN 與零未轉義注入檢查
+The full suite lives in [`tests/core.test.mjs`](./tests/core.test.mjs) across 10 test groups:
+- **G1**: Polyglot Code Graph scanning (TS/JS/Go/Python), `k-hop` caller/callee queries, and symbol anchor resolution
+- **G2**: Feature Decision Graph `merge`/`replace`, stale anchor detection, and cross-process file locking
+- **G3**: 19-class secret redaction engine (linear-time ReDoS guard, cross-chunk streaming, idempotency, false-positive protection)
+- **G4 (incl. G4.7)**: CaptureOnce log firewall, `cwd` symlink escape blocking, 10 MiB cap & backpressure, chained-command (`tsc && vitest`) tail parser detection, and 4,000-line Head/Tail dual-end scanning
+- **G5**: Bilingual & code-identifier BM25 ranking, trace line/grep slicing, and `exclude_intent_id` filtering
+- **G6**: MCP Server E2E (10-tool registration, `tools/list` `< 8,600`-char schema budget guard, automatic workspace resolution)
+- **G7 (G7.1–G7.5)**: DAG cycle rejection, prerequisite unlock ordering, `exploration.jsonl` replay determinism, `handoff-snapshot.md` sync, hard Evidence Gate, and 2-failure circuit breaker
+- **G8**: `PostToolUse` hook (`hook-capture.mjs`) failure & subagent capture, secret redaction, and invariant `{}` stdout contract
+- **G9**: High-severity regression guards (`FEATURE_ID_RE` parity, full-transaction DAG lock, orphan child cleanup, incremental incoming-edge relinking, `withFileLockAsync` deadlock prevention, and sync-lock async-callback rejection)
+- **G10 (G10.1–G10.3)**: Read-only redacted `buildPanelSnapshot` & cold-start safety, MCP E2E `open_ora_panel` (`< 150 tokens`) & `ui://ora/panel.html` read, and `dist/panel.html` zero-CDN / zero-injection checks
 
 ---
 
-## 專案目錄結構
+## Project Structure
 
 ```text
 Ora/
-├── plugin.json               # Antigravity 外掛清單、Logo 與建議提示詞
-├── assets/                   # 外掛專屬向量圖示（logo.svg / icon.svg）
-├── mcp_config.json           # MCP Server 啟動設定
-├── hooks.json                # SessionStart / PreInvocation / PostToolUse Hook 註冊
-├── skills/ora/SKILL.md       # Thin Conductor Autopilot 工程工作流技能規範
-├── server/                   # 純 Node.js ESM 核心原始碼
-│   ├── index.mjs             # MCP Server 入口（10 Tools + App Resource）
-│   ├── graph-loader.mjs      # 多語言 Code Graph 掃描、增量補邊與 k-hop 查詢
-│   ├── feature-store.mjs     # Feature Decision Graph 持久化與過期錨點偵測
-│   ├── redact.mjs            # 19 類線性時間串流脫敏引擎
-│   ├── capture-once.mjs      # CaptureOnce 壓縮防火牆、複合指令解析與子行程管理
-│   ├── bm25.mjs              # 中英雙語與程式碼識別字 BM25 檢索引擎
-│   ├── trace-bus.mjs         # JSONL Trace 索引快取與行號/grep 切片讀取
-│   ├── dag-store.mjs         # 無狀態探索圖 DAG、Evidence Gate 與連敗斷路器
-│   ├── panel-data.mjs        # 唯讀去敏控制面板快照聚合層
-│   ├── fs-utils.mjs          # 原子寫入、withFileLock 與 withFileLockAsync
-│   ├── session-boot.mjs      # SessionStart Hook 源碼
-│   ├── track-workspace.mjs   # PreInvocation Hook 源碼
-│   └── hook-capture.mjs      # PostToolUse Hook 源碼
-├── ui/                       # Ora Control Panel 前端源碼（純 DOM API，零框架依賴）
+├── plugin.json               # Antigravity plugin manifest, logo & suggested prompts
+├── assets/                   # Plugin vector icons (logo.svg / icon.svg)
+├── mcp_config.json           # MCP Server launch configuration
+├── hooks.json                # SessionStart / PreInvocation / PostToolUse hook registry
+├── skills/ora/SKILL.md       # Thin Conductor Autopilot engineering workflow skill
+├── server/                   # Pure Node.js ESM core source modules
+│   ├── index.mjs             # MCP Server entry point (10 Tools + App Resource)
+│   ├── graph-loader.mjs      # Polyglot Code Graph scanner, incremental relinking & k-hop queries
+│   ├── feature-store.mjs     # Feature Decision Graph persistence & stale anchor detection
+│   ├── redact.mjs            # 19-class linear-time streaming secret redaction engine
+│   ├── capture-once.mjs      # CaptureOnce log firewall, chained-command parser & child cleanup
+│   ├── bm25.mjs              # Bilingual & code-identifier BM25 search engine
+│   ├── trace-bus.mjs         # JSONL trace index cache & line/grep blob slice reader
+│   ├── dag-store.mjs         # Stateless exploration DAG, Evidence Gate & circuit breaker
+│   ├── panel-data.mjs        # Read-only redacted control panel snapshot aggregator
+│   ├── fs-utils.mjs          # Atomic writes, withFileLock & withFileLockAsync
+│   ├── session-boot.mjs      # SessionStart hook source
+│   ├── track-workspace.mjs   # PreInvocation hook source
+│   └── hook-capture.mjs      # PostToolUse hook source
+├── ui/                       # Ora Control Panel frontend source (pure DOM APIs, zero framework)
 │   ├── panel.html
-│   ├── panel.mjs             # 內含純 DOM SVG Logo 與三頁籤互動邏輯
+│   ├── panel.mjs             # Inline pure-DOM SVG logo & 3-tab interactive logic
 │   └── panel.css
 ├── scripts/
-│   ├── build.mjs             # esbuild 打包與安全性／語法／零依賴自動校驗
-│   ├── session-boot.mjs      # 建置產物（0 依賴）
-│   ├── track-workspace.mjs   # 建置產物（0 依賴）
-│   └── hook-capture.mjs      # 建置產物（0 依賴）
+│   ├── build.mjs             # esbuild bundler + syntax / zero-dep / safety verifier
+│   ├── session-boot.mjs      # Built artifact (0 third-party deps)
+│   ├── track-workspace.mjs   # Built artifact (0 third-party deps)
+│   └── hook-capture.mjs      # Built artifact (0 third-party deps)
 ├── dist/
-│   ├── server.mjs            # 建置產物（MCP Server）
-│   └── panel.html            # 建置產物（單檔自包含 UI）
-├── docs/screenshots/         # 2x Retina 封面全景與控制面板實機截圖
-└── tests/core.test.mjs       # 30 項單元與 E2E 整合測試套件
+│   ├── server.mjs            # Built artifact (MCP Server)
+│   └── panel.html            # Built artifact (self-contained single-file UI)
+├── docs/screenshots/         # 2x Retina hero overview & live control panel screenshots
+└── tests/core.test.mjs       # 30-test unit & E2E integration suite
 ```
 
 ---
 
-## Antigravity 外掛生態家族
+## Antigravity Plugin Ecosystem
 
 | Plugin | Focus | Install Command |
 | :--- | :--- | :--- |
