@@ -898,6 +898,49 @@ test("G4.6: Security & OOM guards reject out-of-workspace/symlink cwd (CR-02) an
   }
 });
 
+test("G4.7: Chained command parser detection scans tail summaries & avoids tsc_eslint misclassification", () => {
+  // 1. Long (>4,500 lines) Vitest output with summary at tail under `npx tsc --noEmit && npm test`
+  const longVitestLines = Array.from({ length: 4600 }, (_, i) => `stdout log line ${i + 1}`);
+  longVitestLines.push(
+    " FAIL  tests/calendar.test.tsx > CalendarView > creates task",
+    "AssertionError: expected 500 to be 200",
+    " ❯ tests/calendar.test.tsx:42:10",
+    " Test Files  1 failed | 12 passed (13)",
+    "      Tests  2 failed | 48 passed (50)",
+    "   Duration  4.20s"
+  );
+  const longRes = compressOutput(longVitestLines, 1, "npx tsc --noEmit && npm test");
+  assert.equal(longRes.parser, "vitest_jest", "Tail Vitest summary beyond 4000 lines must be detected");
+  assert.equal(longRes.summary.failed, 2);
+  assert.equal(longRes.summary.passed, 48);
+  assert.ok(longRes.summary.headline.startsWith("vitest/jest:"));
+
+  // 2. Vitest `stderr | path.test.tsx > ...` line under chained command
+  const vitestStderrLines = [
+    "stderr | tests/tier1_features/calendar.test.tsx > CalendarSuite > TC-01",
+    "Error: Network offline",
+  ];
+  const stderrRes = compressOutput(vitestStderrLines, 1, "npx tsc --noEmit && npm test");
+  assert.equal(stderrRes.parser, "vitest_jest");
+
+  // 3. Chained `npx tsc --noEmit && npm test` with generic failure falls back to `generic` (not `tsc_eslint`)
+  const genericChainRes = compressOutput(
+    ["Error: ECONNREFUSED 127.0.0.1:5432", "Command failed with exit code 1"],
+    1,
+    "npx tsc --noEmit && npm test"
+  );
+  assert.equal(genericChainRes.parser, "generic");
+
+  // 4. Real TypeScript error in `npx tsc --noEmit && npm test` still detects `tsc_eslint` via Stage A
+  const realTscRes = compressOutput(
+    ["src/app.ts(12,5): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'."],
+    2,
+    "npx tsc --noEmit && npm test"
+  );
+  assert.equal(realTscRes.parser, "tsc_eslint");
+  assert.equal(realTscRes.summary.failed, 1);
+});
+
 // =============================================================================
 // Group 5: Bilingual BM25 & Trace Bus (server/bm25.mjs + server/trace-bus.mjs)
 // =============================================================================

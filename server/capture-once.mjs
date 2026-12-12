@@ -1262,6 +1262,18 @@ function collectFilesFromGroups(groups, extraFiles = []) {
 // 兩階段工具偵測器（Stage A 輸出高置信特徵優先 -> Stage B 命令詞元輔助）
 // ----------------------------------------------------------------------------
 
+function detectParserFromCommandSegment(segment) {
+  if (!segment) return null;
+  if (/\bgit\s+(?:diff|show)\b/.test(segment)) return "git_diff";
+  if (/\bpytest\b|\bpython3?\s+-m\s+pytest\b/.test(segment)) return "pytest";
+  if (/\bgo\s+test\b/.test(segment)) return "go_test";
+  if (/\b(?:vitest|jest)\b/.test(segment)) return "vitest_jest";
+  if (/\bnode\b[^\n]*--test\b/.test(segment)) return "node_test";
+  if (/\b(?:npm|pnpm|yarn|bun)\s+(?:run\s+)?test\b/.test(segment)) return "generic";
+  if (/\b(?:tsc|eslint)\b/.test(segment)) return "tsc_eslint";
+  return null;
+}
+
 function detectParser(command, lines) {
   const cmd = typeof command === "string" ? command : "";
 
@@ -1276,10 +1288,8 @@ function detectParser(command, lines) {
   let hasTapSummary = false;
   let hasTscEslint = false;
 
-  const limit = Math.min(lines.length, 4000);
-  for (let i = 0; i < limit; i += 1) {
-    const l = lines[i];
-    if (!l) continue;
+  const inspectLine = (l) => {
+    if (!l) return;
 
     if (!hasGitDiff && /^diff --git a\/.+ b\/.+/.test(l)) {
       hasGitDiff = true;
@@ -1306,7 +1316,9 @@ function detectParser(command, lines) {
       if (
         /^\s*Test Files\s+\d+/.test(l) ||
         /^\s*Test Suites:\s+\d+/.test(l) ||
-        /^\s*Tests\s+\d+\s+(?:failed|passed)/.test(l)
+        /^\s*Tests\s+\d+\s+(?:failed|passed)/.test(l) ||
+        /^\s*(?:stderr|stdout)\s+\|\s+\S+\.(?:[cm]?[jt]sx?)\s+>\s+/.test(l) ||
+        /^\s*RUN\s+v\d+\.\d+\.\d+\s+/.test(l)
       ) {
         hasVitestJest = true;
       } else if (/^\s*FAIL\s+\S+/.test(l)) {
@@ -1338,6 +1350,20 @@ function detectParser(command, lines) {
     ) {
       hasTscEslint = true;
     }
+  };
+
+  // Stage A: 同時掃描 Head（前 2000 行）與 Tail（後 2000 行），避免長日誌遺漏尾部測試總結
+  if (lines.length <= 4000) {
+    for (let i = 0; i < lines.length; i += 1) {
+      inspectLine(lines[i]);
+    }
+  } else {
+    for (let i = 0; i < 2000; i += 1) {
+      inspectLine(lines[i]);
+    }
+    for (let i = lines.length - 2000; i < lines.length; i += 1) {
+      inspectLine(lines[i]);
+    }
   }
 
   if (hasGitDiff) return "git_diff";
@@ -1347,13 +1373,15 @@ function detectParser(command, lines) {
   if (hasNodeTest || (hasTapLine && hasTapSummary)) return "node_test";
   if (hasTscEslint) return "tsc_eslint";
 
-  // Stage B: 命令詞元輔助（例如全部通過輸出很少時）
-  if (/\bgit\s+(?:diff|show)\b/.test(cmd)) return "git_diff";
-  if (/\bpytest\b|\bpython3?\s+-m\s+pytest\b/.test(cmd)) return "pytest";
-  if (/\bgo\s+test\b/.test(cmd)) return "go_test";
-  if (/\b(?:vitest|jest)\b/.test(cmd)) return "vitest_jest";
-  if (/\bnode\b[^\n]*--test\b/.test(cmd)) return "node_test";
-  if (/\b(?:tsc|eslint)\b/.test(cmd)) return "tsc_eslint";
+  // Stage B: 命令詞元輔助（複合指令優先以最後一段為主，避免 `tsc && npm test` 誤判為 tsc_eslint）
+  const segments = cmd
+    .split(/\s*(?:&&|\|\||;)\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  for (let i = segments.length - 1; i >= 0; i -= 1) {
+    const matched = detectParserFromCommandSegment(segments[i]);
+    if (matched) return matched;
+  }
 
   return "generic";
 }

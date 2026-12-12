@@ -221,18 +221,20 @@ body {
 }
 
 .ora-logo {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: var(--ora-info-bg);
-  border: 1px solid var(--ora-info-border);
-  color: var(--ora-info);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 12px;
   flex-shrink: 0;
+}
+
+.ora-logo svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .ora-title-group {

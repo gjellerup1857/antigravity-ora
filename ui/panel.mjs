@@ -964,6 +964,63 @@ function renderHeader() {
     );
   };
 
+function renderOraLogoSvg() {
+  return svgEl(
+    "svg",
+    {
+      viewBox: "0 0 128 128",
+      width: "26",
+      height: "26",
+      fill: "none",
+      "aria-hidden": "true",
+    },
+    svgEl(
+      "defs",
+      null,
+      svgEl(
+        "linearGradient",
+        { id: "ora-h-bg", x1: "12", y1: "12", x2: "116", y2: "116", gradientUnits: "userSpaceOnUse" },
+        svgEl("stop", { offset: "0%", "stop-color": "#7c3aed" }),
+        svgEl("stop", { offset: "52%", "stop-color": "#2563eb" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#06b6d4" })
+      ),
+      svgEl(
+        "linearGradient",
+        { id: "ora-h-core", x1: "22", y1: "22", x2: "106", y2: "106", gradientUnits: "userSpaceOnUse" },
+        svgEl("stop", { offset: "0%", "stop-color": "#0b1120" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#172038" })
+      ),
+      svgEl(
+        "linearGradient",
+        { id: "ora-h-ring", x1: "34", y1: "34", x2: "94", y2: "94", gradientUnits: "userSpaceOnUse" },
+        svgEl("stop", { offset: "0%", "stop-color": "#c084fc" }),
+        svgEl("stop", { offset: "50%", "stop-color": "#38bdf8" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#34d399" })
+      )
+    ),
+    svgEl("rect", { x: "6", y: "6", width: "116", height: "116", rx: "28", fill: "url(#ora-h-bg)" }),
+    svgEl("rect", {
+      x: "16",
+      y: "16",
+      width: "96",
+      height: "96",
+      rx: "20",
+      fill: "url(#ora-h-core)",
+      stroke: "#ffffff",
+      "stroke-opacity": "0.18",
+      "stroke-width": "2",
+    }),
+    svgEl("circle", { cx: "64", cy: "64", r: "27", stroke: "url(#ora-h-ring)", "stroke-width": "8" }),
+    svgEl("path", { d: "M37 64 H60", stroke: "#7dd3fc", "stroke-width": "5", "stroke-linecap": "round" }),
+    svgEl("path", { d: "M60 64 C68 64, 71 45, 83 45", stroke: "#34d399", "stroke-width": "5", "stroke-linecap": "round" }),
+    svgEl("path", { d: "M60 64 C68 64, 71 83, 83 83", stroke: "#fbbf24", "stroke-width": "5", "stroke-linecap": "round" }),
+    svgEl("circle", { cx: "37", cy: "64", r: "8", fill: "#38bdf8", stroke: "#0b1120", "stroke-width": "3" }),
+    svgEl("circle", { cx: "60", cy: "64", r: "6", fill: "#ffffff", stroke: "#0b1120", "stroke-width": "2.5" }),
+    svgEl("circle", { cx: "83", cy: "45", r: "8", fill: "#34d399", stroke: "#0b1120", "stroke-width": "3" }),
+    svgEl("circle", { cx: "83", cy: "83", r: "8", fill: "#fbbf24", stroke: "#0b1120", "stroke-width": "3" })
+  );
+}
+
   return el(
     "header",
     { className: "ora-header" },
@@ -973,7 +1030,7 @@ function renderHeader() {
       el(
         "div",
         { className: "ora-brand" },
-        el("div", { className: "ora-logo", "aria-hidden": "true", text: "O" }),
+        el("div", { className: "ora-logo", "aria-hidden": "true" }, renderOraLogoSvg()),
         el(
           "div",
           { className: "ora-title-group" },
