@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://m8ven.ai/mcp/gjellerup1857-antigravity-ora-matv6q?s=readme"><img src="https://m8ven.ai/badge/mcp/gjellerup1857-antigravity-ora-matv6q?v=bd10b4c7bd8ff0873b935dbde82283a0" alt="M8ven Score" /></a>
   <img src="https://img.shields.io/badge/version-v0.1.0-4f46e5?style=flat-square" alt="Version v0.1.0" />
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0_ESM-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 18 ESM" /></a>
   <img src="https://img.shields.io/badge/native_deps-zero-0284c7?style=flat-square" alt="Zero Native Dependencies" />
