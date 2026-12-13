@@ -29,6 +29,13 @@
 
 ---
 
+## What Problem It Solves & Value Delivered
+
+- **Problem Solved**: Eliminates the four biggest failure modes of complex AI engineering sessions — blind full-file reading that exhausts context windows, multi-thousand-line test/build log dumps that drown instructions and risk leaking credentials, redundant dead-end debugging across short-lived subagents, and multi-step autonomous tasks that fake completion or loop infinitely on errors.
+- **Value Delivered**: Delivers exact `k-hop` code + architectural invariant slices (`~500 tokens`/query), shields context via a 19-class linear-time secret-redacting log firewall (185k+ tokens saved verified on real Go+TS runs), shares searchable bilingual BM25 traces across subagents, and enforces hard evidence gates (`exit_code === 0`) plus a 2-failure circuit breaker — all in a zero-native-dependency plugin with a zero-CDN (`0 innerHTML`) visual control panel.
+
+---
+
 ## Before vs. After Ora
 
 Long-running agent sessions and multi-subagent workflows typically stall on three bottlenecks: **unbounded file reads that exhaust the context window**, **noisy terminal logs and repeated debugging that burn tokens**, and **multi-step tasks where agents skip verification or loop indefinitely on failures**. Built in pure Node.js ESM with zero C++ native compilation, Ora solves all three across five core workflows:
